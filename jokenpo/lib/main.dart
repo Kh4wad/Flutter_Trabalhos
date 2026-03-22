@@ -18,8 +18,12 @@ class MyApp extends StatelessWidget {
 class Tela1 extends StatelessWidget {
   const Tela1({super.key});
 
+
   @override
   Widget build(BuildContext context) {
+
+    int N = 0;
+
     return Scaffold(
       appBar: AppBar(
         title: Text('Pedra,Papel, Tesoura', style: TextStyle(color: Colors.white)),
@@ -35,11 +39,38 @@ class Tela1 extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Image.asset('assets/imagens/pedra.png', width: 97, height: 97),
+              GestureDetector(
+                onTap: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => teladois(N:1))
+                    );
+                },
+                  child: Image.asset('assets/imagens/pedra.png', width: 97, height: 97)
+              ),
               SizedBox(width: 30),
-              Image.asset('assets/imagens/papel.png', width: 97, height: 97),
+              GestureDetector(
+
+                onTap: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => teladois(N:2))
+                    );
+                },
+               child: Image.asset('assets/imagens/papel.png', width: 97, height: 97)
+              ),
+
                SizedBox(width: 30),
-              Image.asset('assets/imagens/tesoura.png', width: 100, height: 100),
+
+              GestureDetector(
+                onTap: () {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => teladois(N: 3))
+                    );
+                },
+                 child: Image.asset('assets/imagens/tesoura.png', width: 100, height: 100)
+              ),
             ],
           )
         ],
